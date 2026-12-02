@@ -14,13 +14,13 @@
         Command="{Binding loadCommand}" />
     </ContentPage.Behaviors>
 
-    <Grid x:Name="MainGrid">
+    <Grid Margin="15" x:Name="MainGrid">
         
         <CollectionView ItemsSource="{Binding Numberplates}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Numberplate">
-                    <StackLayout Padding="10">
-                        <Label Text="{Binding Name}" FontAttributes="Bold" /> 
+                    <StackLayout Margin="0,0,0,15">
+                        <Label Text="{Binding Name}" FontSize="Subtitle" FontAttributes="Bold" /> 
                         <Label Text="{Binding LicensePlate}" />
                     </StackLayout>
                 </DataTemplate>
