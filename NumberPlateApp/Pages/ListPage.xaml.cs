@@ -1,9 +1,12 @@
+using NumberPlateApp.Lib.ViewModels;
+
 namespace NumberPlateApp.Pages;
 
 public partial class ListPage : ContentPage
 {
-	public ListPage()
+	public ListPage(ListViewModel viewModel)
 	{
 		InitializeComponent();
+		BindingContext = viewModel;
 	}
 }

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using NumberPlateApp.Data.Interfaces;
 using NumberPlateApp.Data.Services;
 using NumberPlateApp.Lib.ViewModels;
+using NumberPlateApp.BL;
 
 namespace NumberPlateApp
 {
@@ -21,8 +22,10 @@ namespace NumberPlateApp
                 });
 
             builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddSingleton<ListViewModel>();
             builder.Services.AddSingleton<MainPage>();
             builder.Services.AddSingleton<IRepository>(new DatabaseRepository());
+            builder.Services.AddSingleton<ICheck>(new Checker());
 
 #if DEBUG
             builder.Logging.AddDebug();

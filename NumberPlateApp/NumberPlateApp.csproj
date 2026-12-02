@@ -72,6 +72,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\NumberPlateApp.BL\NumberPlateApp.BL.csproj" />
 	  <ProjectReference Include="..\NumberPlateApp.Data\NumberPlateApp.Data.csproj" />
 	  <ProjectReference Include="..\NumberPlateApp.Lib\NumberPlateApp.Lib.csproj" />
 	</ItemGroup>

@@ -7,14 +7,6 @@
              x:Class="NumberPlateApp.MainPage"
              >
 
-    <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior
-            EventName="Appearing"
-            BindingContext="{Binding Path=BindingContext, Source={x:Reference MainGrid}}"
-            Command="{Binding loadCommand}" />
-    </ContentPage.Behaviors>
-
-
     <Grid RowDefinitions="Auto, Auto, Auto"
           RowSpacing="10"
           Margin="15"

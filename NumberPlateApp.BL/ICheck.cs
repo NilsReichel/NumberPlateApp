@@ -1,10 +1,13 @@
-﻿using System;
+﻿using NumberPlateApp.Data.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace NumberPlateApp.Data.Interfaces;
 
-internal interface ICheck
+public interface ICheck
 {
     public bool CheckNumberPlate(string numberPlate);
+
+    public bool CheckNumberPlate(Numberplate n);
 }

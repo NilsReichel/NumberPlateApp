@@ -1,18 +1,24 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NumberPlateApp.Data.Interfaces;
+using NumberPlateApp.BL;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
+
 
 namespace NumberPlateApp.Lib.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
     private IRepository _repository;
-    public MainViewModel(IRepository repository)
+    private ICheck _check;
+    private Flchecker _numberplateValidator = new Flchecker();
+    public MainViewModel(IRepository repository, ICheck checker)
     {
         _repository = repository;
+        _check = checker;
     }
 
     [ObservableProperty]
@@ -27,24 +33,27 @@ public partial class MainViewModel : ObservableObject
         NumberPlateApp.Data.Models.Numberplate n = new();
         n.Name = this.Name;
         n.LicensePlate = this.Numberplate;
-        bool result = _repository.Add(n);
-        if (result)
+
+        if (this._check.CheckNumberPlate(n))
         {
-            Numberplate = string.Empty;
-            Name = string.Empty;
-            System.Diagnostics.Debug.WriteLine($"Added: {n.Name} - {n.LicensePlate}");
+            bool result = _repository.Add(n);
+            if (result)
+            {
+                Numberplate = string.Empty;
+                Name = string.Empty;
+                System.Diagnostics.Debug.WriteLine($"Added: {n.Name} - {n.LicensePlate}");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine($"Failed to add: {n.Name} - {n.LicensePlate}");
+            }
         }
         else
         {
-            System.Diagnostics.Debug.WriteLine($"Failed to add: {n.Name} - {n.LicensePlate}");
+            System.Diagnostics.Debug.WriteLine($"Invalid number plate: {this.Numberplate}");
         }
+        
     }
 
-    [RelayCommand]
-    private void load()
-    {
-        System.Diagnostics.Debug.WriteLine("MainViewModel loading....");
-
-        _repository.Load();
-    }
+    
 }
