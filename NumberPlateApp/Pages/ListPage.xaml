@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:NumberPlateApp.Lib.ViewModels;assembly=NumberPlateApp.Lib"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:NumberPlateApp.Data.Models;assembly=NumberPlateApp.Data"
              x:DataType="viewmodels:ListViewModel"
              x:Class="NumberPlateApp.Pages.ListPage">
 
@@ -16,7 +17,14 @@
     <Grid x:Name="MainGrid">
         
         <CollectionView ItemsSource="{Binding Numberplates}">
-            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Numberplate">
+                    <StackLayout Padding="10">
+                        <Label Text="{Binding Name}" FontAttributes="Bold" /> 
+                        <Label Text="{Binding LicensePlate}" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
         </CollectionView>
         
     </Grid>
