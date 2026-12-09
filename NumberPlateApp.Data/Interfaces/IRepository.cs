@@ -9,5 +9,7 @@ public interface IRepository
 {
     bool Add(Numberplate n);
 
+    bool Loeschen(Numberplate n);
+
     List<Numberplate> Load();
 }

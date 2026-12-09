@@ -6,8 +6,13 @@
              x:DataType="viewmodels:MainViewModel"
              x:Class="NumberPlateApp.MainPage"
              >
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto, Auto, Auto"
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto"
           RowSpacing="10"
           Margin="15"
           x:Name="MainGrid">
@@ -20,6 +25,8 @@
             <Entry Placeholder="Kennzeichen eingeben" Text="{Binding Numberplate}"/>
         </StackLayout>
         <Button Text="Hinzufügen" Grid.Row="2" Command="{Binding AddCommand}"/>
+
+        <Label Grid.Row="3" TextColor="Red" FontAttributes="Bold" FontSize="Large" Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"/>
     </Grid>
     
 </ContentPage>

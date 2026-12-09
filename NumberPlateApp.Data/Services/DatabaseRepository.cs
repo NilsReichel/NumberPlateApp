@@ -2,6 +2,7 @@
 using NumberPlateApp.Data.Models;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 using System.Xml.Linq;
 
@@ -20,6 +21,22 @@ public class DatabaseRepository : IRepository
                 context.SaveChanges();
             }
 
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    public bool Loeschen(Numberplate n)
+    {
+        try
+        {
+            using (var context = new DatabaseContext())
+            {
+                context.Remove(n);
+            }
             return true;
         }
         catch

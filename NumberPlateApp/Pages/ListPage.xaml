@@ -22,6 +22,7 @@
                     <StackLayout Margin="0,0,0,15">
                         <Label Text="{Binding Name}" FontSize="Subtitle" FontAttributes="Bold" /> 
                         <Label Text="{Binding LicensePlate}" />
+                        <Button Text="Löschen" Command="{Binding Source={x:Reference MainGrid}, Path=BindingContext.DeleteCommand}" CommandParameter="{Binding .}"/>
                     </StackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

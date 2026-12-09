@@ -6,6 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using System.Diagnostics;
+using CommunityToolkit.Mvvm.Messaging;
+using NumberPlateApp.Lib.Messages;
 
 
 namespace NumberPlateApp.Lib.ViewModels;
@@ -27,6 +30,19 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     public partial string Numberplate { get; set; } = string.Empty;
 
+    partial void OnNumberplateChanged(string? value)
+    {
+        ErrorMessage = string.Empty;
+    }
+
+    partial void OnNameChanged(string? value)
+    {        
+        ErrorMessage = string.Empty;        
+    }
+
+    [ObservableProperty]
+    public partial string ErrorMessage { get; set; } = string.Empty;
+
     [RelayCommand]
     private void Add()
     {
@@ -37,11 +53,15 @@ public partial class MainViewModel : ObservableObject
         if (this._check.CheckNumberPlate(n))
         {
             bool result = _repository.Add(n);
+
             if (result)
             {
                 Numberplate = string.Empty;
                 Name = string.Empty;
                 System.Diagnostics.Debug.WriteLine($"Added: {n.Name} - {n.LicensePlate}");
+                ErrorMessage = string.Empty;
+
+                WeakReferenceMessenger.Default.Send(new NumberplateAddadMessage(n));
             }
             else
             {
@@ -50,10 +70,12 @@ public partial class MainViewModel : ObservableObject
         }
         else
         {
+            ErrorMessage = "Bitte korrigieren Sie Ihre Eingabe.";
             System.Diagnostics.Debug.WriteLine($"Invalid number plate: {this.Numberplate}");
         }
         
     }
 
     
+
 }
