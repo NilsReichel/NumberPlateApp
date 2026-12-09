@@ -36,6 +36,7 @@ public class DatabaseRepository : IRepository
             using (var context = new DatabaseContext())
             {
                 context.Remove(n);
+                context.SaveChanges();
             }
             return true;
         }

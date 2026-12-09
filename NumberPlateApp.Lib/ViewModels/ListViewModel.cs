@@ -24,7 +24,6 @@ public partial class ListViewModel : ObservableObject
     [RelayCommand]
     public void Loeschen(Numberplate n)
     {
-        Debug.WriteLine("Loeschen");
         Numberplates.Remove(n);
         _repository.Loeschen(n);
     }
