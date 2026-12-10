@@ -19,11 +19,19 @@
         <CollectionView ItemsSource="{Binding Numberplates}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Numberplate">
-                    <StackLayout Margin="0,0,0,15">
-                        <Label Text="{Binding Name}" FontSize="Subtitle" FontAttributes="Bold" /> 
-                        <Label Text="{Binding LicensePlate}" />
-                        <Button Text="Löschen" Command="{Binding Source={x:Reference MainGrid}, Path=BindingContext.LoeschenCommand}" CommandParameter="{Binding .}"/>
-                    </StackLayout>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Margin="0,0,0,15" Grid.Column="0">
+                            <Label Text="{Binding Name}" FontSize="Subtitle" FontAttributes="Bold" />
+                            <Label Text="{Binding LicensePlate}" />
+                        </StackLayout>
+                        <Button Grid.Column="1"                                
+                                ImageSource="trash_icon.png"
+                                Command="{Binding Source={x:Reference MainGrid}, Path=BindingContext.LoeschenCommand}" 
+                                CommandParameter="{Binding .}"
+                                MaximumWidthRequest="100"
+                                MaximumHeightRequest="50"
+                                VerticalOptions="Center"/>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
